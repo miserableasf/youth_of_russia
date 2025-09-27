@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.5</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>net.tommyhellwriter</groupId>
+	<artifactId>demo</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>solution_to_case</name>
+	<description>Demo project for Spring Boot</description>
+
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+
+	<dependencies>
+		<!-- Core Spring Boot Starters -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<!-- *** ДОБАВЛЕНА НЕДОСТАЮЩАЯ ЗАВИСИМОСТЬ ДЛЯ ВЕБ-ПРИЛОЖЕНИЙ *** -->
+		<!-- Это включает встроенный веб-сервер (например, Tomcat) и Jakarta Servlet API -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- PostgreSQL Driver -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- Lombok for boilerplate code reduction -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Test Dependencies -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- Если вы используете Spring Security в тестах -->
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- УДАЛЕННЫЕ/ПЕРЕМЕЩЕННЫЕ ЗАВИСИМОСТИ И ПОЯСНЕНИЯ: -->
+		<!--
+		- <groupId>jakarta.validation</groupId> / <groupId>org.hibernate.validator</groupId>:
+		  Эти зависимости уже включены в `spring-boot-starter-validation`,
+		  поэтому их явное указание избыточно и может привести к конфликтам версий.
+		  `spring-boot-starter-validation` автоматически подтягивает `hibernate-validator`
+		  и `jakarta.validation-api` совместимых версий.
+
+		- <groupId>org.springframework</groupId> <artifactId>spring-webmvc</artifactId>:
+		  Эта зависимость является частью `spring-boot-starter-web`.
+		  Когда вы используете "стартер" Spring Boot (например, `spring-boot-starter-web`),
+		  он уже включает в себя все необходимые компоненты (в данном случае, `spring-webmvc`),
+		  поэтому явное указание `spring-webmvc` становится избыточным.
+
+		- <groupId>org.springframework</groupId> <artifactId>spring-context</artifactId>:
+		  Эта зависимость является фундаментальной частью Spring Framework
+		  и уже включена практически во все стартеры Spring Boot.
+		  Явное ее указание в `pom.xml` избыточно, так как она будет автоматически
+		  подтянута другими стартерами (например, `spring-boot-starter-data-jpa`, `spring-boot-starter-web`).
+		-->
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>
